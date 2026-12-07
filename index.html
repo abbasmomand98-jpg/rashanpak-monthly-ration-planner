@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RashanPak — Monthly Ration Price Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">R</span> RashanPak</div>
+  <p class="tagline">Rs 3,271 for atta. Last year: Rs 2,141. — Monthly ration price checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every person, shop price and date shown here is invented for this UX concept demo. These are NOT real payments. The PBS prices (Sensitive Price Indicator, week ended 3 Dec 2026) and the Utility Stores rates (July 2026 notification) are real facts. Always check the live prices with PBS or the Utility Stores Corporation before you shop.</p>
+</header>
+
+<nav class="tabs" aria-label="RashanPak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Price Checker</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Monthly Planner</button>
+  <button id="tab-shop" class="tab-btn" data-tab="shop">Where to Buy</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <!-- Price checker -->
+  <section class="card" id="section-checker">
+    <p class="eyebrow">PRICE CHECKER — PBS, WEEK ENDED 3 DEC 2026</p>
+    <h2>Know the price. Before you pay.</h2>
+    <p class="hint">In December 2026 a Pakistani family's monthly ration costs far more than last year — and nobody knows the real price before the shop names one. Pick an item, enter what your shop charged, and see the PBS national average, the difference in rupees and percent, and the verdict.</p>
+    <h3>Check a shop price</h3>
+    <div class="verify-row">
+      <label>Item
+        <select id="check-item"></select>
+      </label>
+      <label>What the shop charged (Rs)
+        <input id="check-price" type="number" value="3800" min="1" step="1">
+      </label>
+      <button id="check-btn">Check this price</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <h3>All 12 PBS prices — week ended 3 Dec 2026</h3>
+    <div id="prices-list"></div>
+    <div class="alert warn"><strong>SPI: -0.26% ON THE WEEK, +9.91% ON THE YEAR</strong><p>51 items, 50 markets, 17 cities. Source: PBS Sensitive Price Indicator, week ended 3 Dec 2026. Atta is up 52.81% in a year; sugar is DOWN 24.41% — a shop still charging last year's sugar price is a trap.</p></div>
+  </section>
+
+  <!-- Monthly planner -->
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">MONTHLY PLANNER — FATIMA BIBI, 45 · PESHAWAR · 7 DEC 2026</p>
+    <h2>Rs 18,411 a month.</h2>
+    <p class="hint">Fatima Bibi, 45, Peshawar, cooks for a family of 6. At PBS prices (week ended 3 Dec 2026) her month's ration costs Rs 18,411. Pick a basket below, change any quantity, and the total updates live. The year-ago comparison shows what the same basket cost last December.</p>
+    <h3>Pick a household</h3>
+    <div class="verify-row">
+      <button id="basket-a" class="cat-btn chosen">Fatima — family of 6 · Peshawar</button>
+      <button id="basket-b" class="cat-btn">Family of 4 · Karachi</button>
+      <button id="basket-c" class="cat-btn">Bilal, 28 — single · Rawalpindi</button>
+    </div>
+    <div id="basket-lines"></div>
+    <div id="basket-total" class="total"></div>
+    <h3>Same basket, last year</h3>
+    <div id="yoy-list"></div>
+    <p id="yoy-note" class="hint"></p>
+    <div class="alert risk"><strong>ATTA ALONE COSTS RS 2,262 MORE THAN LAST YEAR</strong><p>Same 40kg of atta: Rs 4,281 a year ago, Rs 6,543 now. Chicken is Rs 448 more a month. Sugar is the one thing that fell — 5kg costs Rs 224 LESS than last year.</p></div>
+  </section>
+
+  <!-- Where to buy -->
+  <section class="card" id="section-shop" style="display:none">
+    <p class="eyebrow">WHERE TO BUY — UTILITY STORE RATES, JULY 2026 NOTIFICATION</p>
+    <h2>Buy it where it's cheapest.</h2>
+    <p class="hint">Utility Stores (July 2026 notification): general consumers pay atta Rs 64.8/kg, sugar Rs 89/kg, ghee Rs 375/kg; BISP families keep the old rates (Rs 40/70/300 per kg). Monthly caps for general consumers: 20kg atta, 3kg sugar, 3kg ghee. Mandi and kiryana prices below are SAMPLE — check the current board in store.</p>
+    <h3>Atta, sugar, ghee — three places to buy</h3>
+    <div id="shop-list"></div>
+    <p id="shop-note" class="hint"></p>
+    <div class="alert ok"><strong>BUY STAPLES AT THE UTILITY STORE FIRST — WITHIN YOUR CNIC CAP</strong><p>A 20kg atta bag at the Utility Store is Rs 1,296 (Rs 64.8/kg) — Rs 1,975 under the PBS average of Rs 3,271.33. Sugar at Rs 89/kg saves Rs 49.85 a kilo. Ghee at Rs 375/kg saves about Rs 665 a 2.5kg tin. USC rates apply only at Utility Stores — a kiryana claiming the "Utility Store rate" is inventing one.</p></div>
+  </section>
+
+  <!-- Spotter -->
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · RATION QUIZ</p>
+    <h2>Spot the trap. Before you pay.</h2>
+    <p class="hint">Fatima Bibi, 45, Peshawar — the atta bag costs more every month and nobody knows the real price before the shop names one. Test yourself on the eight traps every ration buyer should know, then check the full list.</p>
+    <h3>The ration trap — true or false?</h3>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 right means you know the traps before you pay a rupee of ration wrong.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>Know your ration</h3>
+    <div id="facts-strip"></div>
+    <h3>Before you pay — 6 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>KNOW THE PRICE. KEEP THE RECEIPT.</strong><p>This demo is a guide, not PBS or the Utility Stores Corporation. PBS prices are real (week ended 3 Dec 2026); Utility Store rates are the July 2026 notification — check the current board in store. Shop prices shown here are sample.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>RashanPak is an unofficial UX concept by Muhammad Abbas Khan — not PBS or the Utility Stores Corporation, and not affiliated with any body named here. All people, shop prices and dates are sample data. The PBS prices (Sensitive Price Indicator, week ended 3 Dec 2026) and the Utility Stores rates (July 2026 notification) are real facts — always check the live prices with PBS or the Utility Stores Corporation before you shop.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
